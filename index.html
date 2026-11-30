@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=202611130330">
+<link rel="stylesheet" href="assets/site.css?v=202611301930">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.siteReady)document.documentElement.classList.remove('js')},4000)</script>
 </head>
 <body>
@@ -35,6 +35,7 @@
       <ul id="menu">
         <li><a href="#work">Selected work</a></li>
         <li><a href="#awards">Awards</a></li>
+        <li><a href="#book">Picture book</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#portfolio">Earlier work</a></li>
         <li><a href="#photography">Photography</a></li>
@@ -249,11 +250,40 @@
   </div>
 </section>
 
+<!-- PICTURE BOOK -->
+<section class="sec book" id="book" aria-labelledby="bk-h">
+  <div class="wrap">
+    <div class="hs-head">
+      <div>
+        <span class="idx"><b>06</b> Picture book</span>
+        <h2 class="title" id="bk-h" data-reveal>The Warning<br><em>my first book</em></h2>
+      </div>
+      <p class="lede">A rhyming picture book about a grumpy alien with a very important message for Earth. When I was twelve, I picked up his transmission and wrote down every word. He finally got his book.</p>
+    </div>
+    <div class="book-grid">
+      <figure class="book-cover" data-fade><button class="book-open" id="bookCover" aria-label="Peek inside The Warning"><img src="assets/work/warning-cover-sm.jpg" srcset="assets/work/warning-cover-sm.jpg 900w, assets/work/warning-cover.jpg 2000w" sizes="(max-width:820px) 90vw, 40vw" width="900" height="900" alt="The Warning, front cover: the title over a glowing Earth" loading="lazy" decoding="async"><span class="peek">Peek inside</span></button></figure>
+      <div class="book-copy" data-fade>
+        <p>One night, every screen on Earth goes dark. Then a grumpy little alien appears with a very important message.</p>
+        <p>He has seen our planet from space. He knows how beautiful it is. And he has some things to say about how we&#x27;re treating it.</p>
+        <p>But why does an alien care so much about Earth? Listen closely. His warning might be friendlier than it sounds... or not.</p>
+        <dl class="book-facts">
+          <div><dt>Format</dt><dd>Paperback, 8.5 × 8.5 in</dd></div>
+          <div><dt>Pages</dt><dd>34, full color</dd></div>
+          <div><dt>Price</dt><dd>$14.99</dd></div>
+          <div><dt>Release</dt><dd>December 2026</dd></div>
+        </dl>
+        <div class="ctas"><span class="btn soon" aria-disabled="true">Coming December 2026</span></div>
+        <p class="rights">Story, characters and art direction by Michelle Palinkas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- EXPERIENCE -->
 <section class="sec" id="experience" aria-labelledby="exp-h">
   <div class="wrap exp-grid">
     <div class="exp-side">
-      <span class="idx"><b>06</b> Experience</span>
+      <span class="idx"><b>07</b> Experience</span>
       <h2 class="title" id="exp-h" data-reveal>Two decades,<br><em>one thread</em></h2>
       <p class="lede">Two decades across games, television, education, and global brand leadership. Different industries, evolving technologies, and one consistent focus: making complex ideas visually compelling.</p>
       <div class="ctas" style="margin-top:28px"><a class="btn ghost" href="Michelle_Palinkas_Resume.pdf" download>Download résumé</a></div>
@@ -273,6 +303,14 @@
             <li data-fade>Partnered with engineering to build a rendering pipeline that reuses product design data, bringing consistent product imagery to market faster.</li>
             <li data-fade>Moved the team to real time rendering in Unreal Engine (70 to 90% faster renders) and introduced a Maya to Substance to After Effects workflow (75 to 80% faster renders).</li>
             <li data-fade>Partnered with <a href="https://gregpalinkas.com" target="_blank" rel="noopener">Greg Palinkas</a> on a second fiber modeling tool that cut modeling time on complex cable visuals by 77 to 80%.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <div class="role-head"><div><span class="role-tag">New · Debut picture book</span><h3>Author and Creator</h3><div class="org">The Warning, a picture book</div></div><span class="when">2026</span></div>
+          <ul>
+            <li data-fade>Wrote The Warning, a rhyming picture book about a grumpy alien with a message for Earth, based on a poem I first wrote at twelve.</li>
+            <li data-fade>Art directed all 34 pages, from my original drawings and storyboard sketches to finished spreads, keeping every character, color and detail consistent.</li>
+            <li data-fade>Directed the lettering, cover and print production through to a paperback release on Amazon in December 2026. <a class="inline" href="#book">See the book</a></li>
           </ul>
         </div>
         <div class="role">
@@ -321,20 +359,26 @@
   <div class="wrap">
     <div class="hs-head">
       <div>
-        <span class="idx"><b>07</b> Earlier work</span>
+        <span class="idx"><b>08</b> Earlier work</span>
         <h2 class="title" id="pf-h" data-reveal>Earlier work<br><em>and art</em></h2>
       </div>
-      <p class="lede">Studio work from games, kids TV and visualization, plus the Oni illustration years with Agi Agi.</p>
+      <p class="lede">Studio work from games, kids TV and visualization, the Oni illustration years with Agi Agi, and my first picture book.</p>
     </div>
     <div class="filters" role="group" aria-label="Filter portfolio">
       <button aria-pressed="true" data-f="all">All</button>
       <button aria-pressed="false" data-f="3d">3D characters</button>
       <button aria-pressed="false" data-f="tv">Games and TV</button>
       <button aria-pressed="false" data-f="viz">Visualization</button>
+      <button aria-pressed="false" data-f="book">Picture book</button>
       <button aria-pressed="false" data-f="art">Illustration</button>
       <button aria-pressed="false" data-f="brand">Logos and print</button>
     </div>
     <div class="gallery" id="gallery">
+      <button class="tile" data-c="book" data-src="warning-cover" data-t="The Warning, cover" data-s="Cover for my picture book The Warning, December 2026. Story, characters and art direction by me." aria-label="Open The Warning, cover"><img src="assets/work/warning-cover-sm.jpg" width="900" height="900" alt="The Warning, cover" loading="lazy" decoding="async"><span class="meta"><small>Picture book</small><b>The Warning, cover</b></span></button>
+      <button class="tile" data-c="book" data-src="warning-dedication" data-t="The Warning, Dedication" data-s="Spread from my picture book The Warning. Story, characters and art direction by me." aria-label="Open The Warning, Dedication"><img src="assets/work/warning-dedication-sm.jpg" width="900" height="450" alt="The Warning, Dedication" loading="lazy" decoding="async"><span class="meta"><small>Picture book</small><b>The Warning, Dedication</b></span></button>
+      <button class="tile" data-c="book" data-src="warning-arrival" data-t="The Warning, Earth in his sights" data-s="Spread from my picture book The Warning. Story, characters and art direction by me." aria-label="Open The Warning, Earth in his sights"><img src="assets/work/warning-arrival-sm.jpg" width="900" height="450" alt="The Warning, Earth in his sights" loading="lazy" decoding="async"><span class="meta"><small>Picture book</small><b>The Warning, Earth in his sights</b></span></button>
+      <button class="tile" data-c="book" data-src="warning-signal" data-t="The Warning, Sending the signal" data-s="Spread from my picture book The Warning. Story, characters and art direction by me." aria-label="Open The Warning, Sending the signal"><img src="assets/work/warning-signal-sm.jpg" width="900" height="450" alt="The Warning, Sending the signal" loading="lazy" decoding="async"><span class="meta"><small>Picture book</small><b>The Warning, Sending the signal</b></span></button>
+      <button class="tile" data-c="book" data-src="warning-attention" data-t="The Warning, Attention Earthlings" data-s="Spread from my picture book The Warning. Story, characters and art direction by me." aria-label="Open The Warning, Attention Earthlings"><img src="assets/work/warning-attention-sm.jpg" width="900" height="450" alt="The Warning, Attention Earthlings" loading="lazy" decoding="async"><span class="meta"><small>Picture book</small><b>The Warning, Attention Earthlings</b></span></button>
       <button class="tile" data-c="3d" data-src="kamaitachi-concept" data-t="Kamaitachi, concept" data-s="Concept art by William Niu that the model was built from." aria-label="Open Kamaitachi, concept"><img src="assets/work/kamaitachi-concept-sm.jpg" width="900" height="503" alt="Kamaitachi, concept" loading="lazy" decoding="async"><span class="meta"><small>3D character</small><b>Kamaitachi, concept</b></span></button>
       <button class="tile" data-c="3d" data-src="kamaitachi-turn" data-t="Kamaitachi, turnaround" data-s="Model turnaround with color ID." aria-label="Open Kamaitachi, turnaround"><img src="assets/work/kamaitachi-turn-sm.jpg" width="900" height="321" alt="Kamaitachi, turnaround" loading="lazy" decoding="async"><span class="meta"><small>3D character</small><b>Kamaitachi, turnaround</b></span></button>
       <button class="tile" data-c="3d" data-src="kamaitachi-hero" data-t="Kamaitachi" data-s="Full Sail Mythology Challenge. ZBrush, Maya, XGen and RenderMan, from concept art by William Niu." aria-label="Open Kamaitachi"><img src="assets/work/kamaitachi-hero-sm.jpg" width="900" height="506" alt="Kamaitachi" loading="lazy" decoding="async"><span class="meta"><small>3D character</small><b>Kamaitachi</b></span></button>
@@ -415,7 +459,7 @@
   <div class="wrap">
     <div class="hs-head">
       <div>
-        <span class="idx"><b>08</b> Photography</span>
+        <span class="idx"><b>09</b> Photography</span>
         <h2 class="title" id="ph-h" data-reveal>Behind<br><em>the lens</em></h2>
       </div>
       <p class="lede">Portraits, live music and the machines of spaceflight, shot on my own time.</p>
@@ -439,9 +483,9 @@
 <!-- TOOLKIT -->
 <section class="sec" id="toolkit" aria-labelledby="kit-h">
   <div class="wrap">
-    <span class="idx"><b>09</b> My Toolkit</span>
+    <span class="idx"><b>10</b> My Toolkit</span>
     <h2 class="title" id="kit-h" data-reveal>Hands on,<br><span class="o">head up</span></h2>
-    <p class="lede">Creative leadership backed by the technical expertise to get hands-on when it matters.</p>
+    <p class="lede">I lead with strategy and by example. When the team needs a hand, I dive in and help get the work done.</p>
     <div class="kit">
       <div class="panel brk" data-fade>
         <h3>Leadership</h3>
@@ -474,7 +518,7 @@
 <section class="contact sec" id="contact" aria-labelledby="ct-h">
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="idx"><b>10</b> Contact</span>
+    <span class="idx"><b>11</b> Contact</span>
     <h2 id="ct-h"><span class="l" data-x="-1">Let's make</span><span class="l o" data-x="1">something</span><span class="l" data-x="-1"><em>with teeth.</em></span></h2>
     <p class="lede">Let's connect.</p>
     <div class="row">
@@ -527,6 +571,16 @@
     <a class="lp-out" id="lpO" href="#" target="_blank" rel="noopener">Open on LinkedIn</a>
   </div>
 </div>
+<div class="fb" id="fb" role="dialog" aria-modal="true" aria-label="Preview The Warning" aria-hidden="true">
+  <button class="fb-x" id="fbX" aria-label="Close preview">&times;</button>
+  <div class="fb-stage"><div class="fb-book" id="fbBook"></div></div>
+  <div class="fb-bar">
+    <button class="fb-arrow" id="fbPrev" aria-label="Previous page">&#8249;</button>
+    <span class="fb-count" id="fbCount" aria-live="polite"></span>
+    <button class="fb-arrow" id="fbNext" aria-label="Next page">&#8250;</button>
+  </div>
+  <p class="fb-hint">Click or drag a page to turn it</p>
+</div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
   <button class="x" id="lbX" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <figure><img id="lbImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1" height="1"></figure>
@@ -539,6 +593,6 @@
   </div>
 </div>
 
-<script src="assets/site.js?v=202611130330"></script>
+<script src="assets/site.js?v=202611301930"></script>
 </body>
 </html>

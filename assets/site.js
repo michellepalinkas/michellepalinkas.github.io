@@ -221,6 +221,9 @@ zoomGroups.forEach(([sel,title])=>{const imgs=$$(sel);imgs.forEach((im,i)=>{
   const go=()=>openList(imgs.map(x=>({src:full(x.currentSrc||x.src),t:title||x.closest('.card')?.querySelector('h3')?.textContent||x.alt,s:x.alt})),i,im);
   im.addEventListener('click',go);im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
 })});
+/* picture book cover: open the book pages from the portfolio */
+const bookBtn=$('#bookCover');
+
 /* film frames: click the scene to open the frame on screen */
 const frPin=$('#frames .pin');
 const frExtra=[{src:'assets/work/event-kickoff.jpg',t:'The Optical Frontier',s:'In the room. The 2025 regional kickoff in the main hall of The Grove Park Inn, Asheville.'}];
@@ -279,6 +282,87 @@ document.addEventListener('keydown',e=>{if(cm.hidden)return;
     if(e.shiftKey&&a<=0){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a===f.length-1){e.preventDefault();f[0].focus()}}});
 let x0=null,y0=0;const st=$('#cmStage');st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 st.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))show(i+(dx<0?1:-1));x0=null});
+
+/* ---- picture book: 3D page flip preview (curling pages) ---- */
+(()=>{const $=(q,c=document)=>c.querySelector(q),$$=(q,c=document)=>[...c.querySelectorAll(q)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fb=$('#fb'),book=$('#fbBook'),btn=$('#bookCover');if(!fb||!book||!btn)return;
+const S=14;                       /* vertical strips per page: more = smoother curl */
+const src=k=>`assets/book/${k}.jpg`;
+const spreadLeaves=[['cover','p02'],['p03','p04'],['p05','p06'],['p07','p08'],['p09','end']];
+const spreadLabels=['Cover','Pages 2 and 3','Pages 4 and 5','Pages 6 and 7','Pages 8 and 9','End of the preview'];
+const singles=['cover','p02','p03','p04','p05','p06','p07','p08','p09','end'];
+const singleLabels=['Cover','Page 2','Page 3','Page 4','Page 5','Page 6','Page 7','Page 8','Page 9','To be continued','End of the preview'];
+const endR='<div class="fb-cta"><small>The Warning</small><b>Want to hear what he has to say?</b><a class="btn" id="fbBuy" href="#book">Coming December 2026</a></div>';
+const mq=matchMedia('(max-width:700px)');
+let leaves=[],labels,N,s=0,busy=false,last=null,single=false,cast;
+function leafHTML(f,bk,i){return `<div class="leaf" data-i="${i}" data-state="0"><div class="ffront" style="background-image:url(${src(f)})"></div><div class="fback" style="background-image:url(${src(bk)})"></div></div>`}
+const imgs={};function img(k){if(!imgs[k]){const i=new Image();i.decoding='async';i.src=src(k);imgs[k]=i}return imgs[k]}
+let cv,ctx,W=0,H=0,dpr=1,ox=0,oy=0;
+function build(){single=mq.matches;book.classList.toggle('single',single);
+  const list=single?singles.map(k=>[k,'plain']):spreadLeaves;labels=single?singleLabels:spreadLabels;N=list.length;
+  book.innerHTML='<div class="fb-base">'+endR+'</div>'+list.map((l,i)=>leafHTML(l[0],l[1],i)).join('')+'<i class="fb-cast"></i><i class="fb-gutter"></i><canvas class="fb-cv" aria-hidden="true"></canvas>';
+  cast=$('.fb-cast',book);cv=$('.fb-cv',book);ctx=cv.getContext('2d');W=0;
+  leaves=$$('.leaf',book).map((el,i)=>({el,f:list[i][0],b:list[i][1],p:0}));leaves.forEach(L=>{img(L.f);img(L.b)})}
+function sizeCv(){const w=book.offsetWidth/2,h=book.offsetHeight,d=Math.min(2,devicePixelRatio||1);if(w===W&&h===H&&d===dpr)return;
+  W=w;H=h;dpr=d;cv.width=Math.round(W*2.2*dpr);cv.height=Math.round(H*1.4*dpr);ox=W*1.1*dpr;oy=H*0.2*dpr}
+/* the turning page is drawn on a canvas, one thin column at a time, so it bends smoothly with no seams */
+const clampA=a=>Math.max(0,Math.min(Math.PI,a));
+function draw(L,p,dir){sizeCv();const c=ctx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
+  const w=W*dpr,h=H*dpr,n=Math.max(48,Math.round(W/2.5)),du=w/n,f=w*4.5,lift=Math.sin(Math.PI*p);
+  const bend=(single?1.25:1.0)*lift*(dir>0?1:-1),a0=Math.PI*p;
+  const P=[{x:0,z:0,a:clampA(a0)}];let x=0,z=0;
+  for(let i=1;i<=n;i++){const a=clampA(a0+bend*Math.pow((i-.5)/n,1.7));x+=Math.cos(a)*du;z+=Math.sin(a)*du;P.push({x,z,a})}
+  const S=[];for(let i=0;i<n;i++){const A=P[i],B=P[i+1],s0=f/(f-A.z),s1=f/(f-B.z);
+    S.push({i,X0:ox+A.x*s0,X1:ox+B.x*s1,s:(s0+s1)/2,z:(A.z+B.z)/2,a:B.a})}
+  /* soft shadow the lifted edge throws on the page below */
+  const E=P[n],se=f/(f-E.z),XE=ox+E.x*se,away=E.x>=0?1:-1,sw=(14*dpr+E.z*.5);
+  const g=c.createLinearGradient(XE,0,XE+away*sw,0);g.addColorStop(0,`rgba(0,0,0,${(.5*lift).toFixed(3)})`);g.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=g;c.fillRect(Math.min(XE,XE+away*sw),oy,sw,h);
+  S.sort((m,k)=>m.z-k.z);const fi=img(L.f),bi=img(L.b);c.imageSmoothingQuality='high';
+  for(const q of S){const front=q.X1>=q.X0,im=front?fi:bi;let xl=Math.round(Math.min(q.X0,q.X1)),xr=Math.round(Math.max(q.X0,q.X1));if(xr<=xl)continue;
+    const hh=h*q.s,y=oy+h/2-hh/2,u0=q.i/n,u1=(q.i+1)/n;
+    if(im.naturalWidth){const iw=im.naturalWidth,sx=(front?u0:1-u1)*iw;c.drawImage(im,sx,0,Math.max(1,(u1-u0)*iw),im.naturalHeight,xl,y,xr-xl,hh)}
+    else{c.fillStyle='#1b1024';c.fillRect(xl,y,xr-xl,hh)}
+    const sg=front?1:-1,nx=-Math.sin(q.a)*sg,nz=Math.cos(q.a)*sg,d=Math.max(0,nx*-.32+nz*.947);
+    const u=front?u0:u1,spine=.22*Math.pow(1-u,8)*lift;
+    c.fillStyle=`rgba(0,0,0,${Math.min(.85,(1-d)*.62+spine).toFixed(3)})`;c.fillRect(xl,y,xr-xl,hh);
+    if(d>.975){c.fillStyle=`rgba(255,255,255,${((d-.975)/.025*.14).toFixed(3)})`;c.fillRect(xl,y,xr-xl,hh)}}}
+let active=null;
+/* pose a leaf: p = 0 (flat on the right) .. 1 (flat on the left); dir = which way it is being turned */
+function pose(L,p,dir){L.p=p;const st=p<=0?'0':p>=1?'1':'m';L.el.dataset.state=st;
+  if(st==='m'){active=L;draw(L,p,dir)}else if(active===L){active=null;ctx&&ctx.clearRect(0,0,cv.width,cv.height)}}
+function stack(){leaves.forEach((L,i)=>{L.el.style.zIndex=i<s?10+i:10+N-i})}
+function setCast(p){if(!cast)return;const v=Math.sin(Math.PI*p);cast.style.opacity=(v*0.55).toFixed(3);cast.style.setProperty('--cp',p.toFixed(3))}
+function chrome(){book.classList.toggle('closed',s===0||single);book.classList.toggle('done',s===N&&!single);
+  $('#fbCount').textContent=labels[s];$('#fbPrev').disabled=s===0;$('#fbNext').disabled=s===N}
+function render(){leaves.forEach((L,i)=>pose(L,i<s?1:0,1));stack();setCast(0);chrome()}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function animate(L,from,to,dir,done){
+  const dur=(reduce?480:820)*Math.abs(to-from)+120,t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/dur),p=from+(to-from)*ease(k);pose(L,p,dir);setCast(p);if(k<1)requestAnimationFrame(f);else{setCast(0);done&&done()}};requestAnimationFrame(f)}
+function go(d,from){const t=s+d;if(t<0||t>N||busy)return;busy=true;const L=leaves[d>0?s:s-1];L.el.style.zIndex=100;s=t;chrome();
+  animate(L,from??(d>0?0:1),d>0?1:0,d,()=>{busy=false;stack()})}
+/* drag a page: it follows your finger and curls */
+let drag=null;
+book.addEventListener('pointerdown',e=>{if(busy||e.button>0||e.target.closest('a'))return;const r=book.getBoundingClientRect();
+  const half=single?r.width/2:r.width/2,right=single?e.clientX>r.left+r.width*0.5:(e.clientX>r.left+half||s===0);
+  let d=right?1:-1;if(single&&!right)d=-1;if((d>0&&s>=N)||(d<0&&s<=0))return;
+  const L=leaves[d>0?s:s-1];drag={d,L,x:e.clientX,y:e.clientY,w:half,p:d>0?0:1,moved:false,t:performance.now()};L.el.style.zIndex=100;book.setPointerCapture(e.pointerId)});
+book.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;if(!drag.moved)return;
+  const q=Math.min(1,Math.max(0,(drag.d>0?-dx:dx)/(drag.w*1.25)));const p=drag.d>0?q:1-q;drag.p=p;pose(drag.L,p,drag.d);setCast(p)});
+const end=()=>{if(!drag)return;const g=drag;drag=null;const done=g.d>0?g.p:1-g.p;const fast=g.moved&&done>0.1&&performance.now()-g.t<280;
+  if(!g.moved||done>0.4||fast){go(g.d,g.p)}else{busy=true;animate(g.L,g.p,g.d>0?0:1,g.d,()=>{busy=false;stack()})}};
+book.addEventListener('pointerup',end);book.addEventListener('pointercancel',end);
+$('#fbNext').onclick=()=>go(1);$('#fbPrev').onclick=()=>go(-1);
+function open(){last=document.activeElement;s=0;build();render();fb.classList.add('open');fb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  $('#fbX').focus();$('.fb-hint').textContent=single?'Tap or swipe to turn the page':'Click or drag a page to turn it';if(!single)setTimeout(()=>go(1),reduce?0:450)}
+function close(){fb.classList.remove('open');fb.setAttribute('aria-hidden','true');document.body.style.overflow='';last&&last.focus&&last.focus()}
+btn.addEventListener('click',open);$('#fbX').onclick=close;
+fb.addEventListener('click',e=>{if(e.target===fb||e.target.classList.contains('fb-stage'))close();if(e.target.id==='fbBuy'&&e.target.getAttribute('href')==='#book'){e.preventDefault();close()}});
+addEventListener('keydown',e=>{if(!fb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);
+  if(e.key==='Tab'){const f=$$('button:not([disabled]),a',fb);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+/* warm the images so the first turn is smooth */
+btn.addEventListener('pointerenter',()=>{[...new Set(singles.concat(['plain']))].forEach(k=>{const i=new Image();i.src=src(k)})},{once:true})})();
 })();
 
 /* active section in the top navigation */
