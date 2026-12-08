@@ -292,7 +292,7 @@ const spreadLeaves=[['cover','p02'],['p03','p04'],['p05','p06'],['p07','p08'],['
 const spreadLabels=['Cover','Pages 2 and 3','Pages 4 and 5','Pages 6 and 7','Pages 8 and 9','End of the preview'];
 const singles=['cover','p02','p03','p04','p05','p06','p07','p08','p09','end'];
 const singleLabels=['Cover','Page 2','Page 3','Page 4','Page 5','Page 6','Page 7','Page 8','Page 9','To be continued','End of the preview'];
-const endR='<div class="fb-cta"><small>The Warning</small><b>Want to hear what he has to say?</b><a class="btn" id="fbBuy" href="#book">Coming December 2026</a></div>';
+const endR='<div class="fb-cta"><small>The Warning</small><b>Want to hear what he has to say?</b><a class="btn" id="fbBuy" href="https://a.co/d/08JiNOpT" target="_blank" rel="noopener">Buy on Amazon</a></div>';
 const mq=matchMedia('(max-width:700px)');
 let leaves=[],labels,N,s=0,busy=false,last=null,single=false,cast;
 function leafHTML(f,bk,i){return `<div class="leaf" data-i="${i}" data-state="0"><div class="ffront" style="background-image:url(${src(f)})"></div><div class="fback" style="background-image:url(${src(bk)})"></div></div>`}
